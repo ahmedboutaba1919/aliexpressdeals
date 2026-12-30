@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F7F5"/>
+      <stop offset="100%" stop-color="#ECE8E0"/>
+    </linearGradient>
+    <linearGradient id="ped" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E3DDD2"/>
+    </linearGradient>
+    <linearGradient id="darkMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#353535"/>
+      <stop offset="50%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A7241"/>
+      <stop offset="40%" stop-color="#D7B27B"/>
+      <stop offset="70%" stop-color="#B58A55"/>
+      <stop offset="100%" stop-color="#8A6539"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="640" cy="210" r="220" fill="#FFFFFF" opacity="0.45"/>
+  <!-- Pedestal -->
+  <g filter="url(#sh)">
+    <rect x="170" y="680" width="460" height="120" rx="6" fill="url(#ped)"/>
+    <rect x="170" y="672" width="460" height="14" rx="3" fill="#FFFFFF"/>
+  </g>
+  <!-- Shadow under base -->
+  <ellipse cx="400" cy="672" rx="135" ry="20" fill="#171717" opacity="0.16"/>
+  <!-- Charging stand -->
+  <g filter="url(#sh)">
+    <!-- Weighted base -->
+    <ellipse cx="400" cy="654" rx="126" ry="26" fill="url(#darkMetal)"/>
+    <ellipse cx="400" cy="645" rx="126" ry="24" fill="#2A2A2A"/>
+    <ellipse cx="400" cy="644" rx="108" ry="18" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.7"/>
+    <!-- Wireless pad ring on base -->
+    <ellipse cx="445" cy="645" rx="44" ry="8" fill="none" stroke="#B58A55" stroke-width="1.8" opacity="0.55"/>
+    <!-- Gold angled stem -->
+    <path d="M352 642 L380 412 L404 412 L386 642 Z" fill="url(#gold)"/>
+    <!-- Magnetic floating pad -->
+    <ellipse cx="402" cy="410" rx="106" ry="118" fill="url(#gold)" transform="rotate(-12 402 410)"/>
+    <ellipse cx="410" cy="408" rx="101" ry="113" fill="url(#darkMetal)" transform="rotate(-12 410 408)"/>
+    <ellipse cx="412" cy="408" rx="76" ry="86" fill="none" stroke="#B58A55" stroke-width="2.5" opacity="0.78" transform="rotate(-12 412 408)"/>
+    <!-- Center subtle glow dot -->
+    <ellipse cx="412" cy="408" rx="22" ry="25" fill="#1F1F1F" stroke="#5A4A36" stroke-width="1.5" transform="rotate(-12 412 408)"/>
+    <!-- Subtle status LED -->
+    <circle cx="315" cy="651" r="3.5" fill="#D7B27B"/>
+  </g>
+</svg>

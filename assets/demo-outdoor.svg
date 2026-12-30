@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F6F3"/>
+      <stop offset="100%" stop-color="#E7E5DD"/>
+    </linearGradient>
+    <linearGradient id="olive" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E4432"/>
+      <stop offset="36%" stop-color="#616950"/>
+      <stop offset="76%" stop-color="#484F3A"/>
+      <stop offset="100%" stop-color="#2D3224"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A6539"/>
+      <stop offset="40%" stop-color="#DFBE88"/>
+      <stop offset="72%" stop-color="#B58A55"/>
+      <stop offset="100%" stop-color="#7B5831"/>
+    </linearGradient>
+    <radialGradient id="filamentGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFF4D2" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#F2C879" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F2C879" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dy="20"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- Surface -->
+  <rect x="0" y="728" width="800" height="272" fill="#ECEAE3"/>
+  <line x1="0" y1="728" x2="800" y2="728" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+  <!-- Soft warm light halo around glass -->
+  <circle cx="400" cy="498" r="245" fill="url(#filamentGlow)" opacity="0.48"/>
+  <!-- Shadow -->
+  <ellipse cx="400" cy="734" rx="132" ry="18" fill="#171717" opacity="0.18"/>
+  <!-- Camping Lantern -->
+  <g filter="url(#sh)">
+    <!-- Carry handle -->
+    <path d="M294 358 C294 218 506 218 506 358" fill="none" stroke="url(#brass)" stroke-width="11" stroke-linecap="round"/>
+    <!-- Top cap -->
+    <path d="M250 368 C256 322 318 300 400 300 C482 300 544 322 550 368 Z" fill="url(#olive)"/>
+    <rect x="242" y="364" width="316" height="18" rx="9" fill="url(#brass)"/>
+    <!-- Glass cylinder -->
+    <rect x="292" y="382" width="216" height="222" rx="18" fill="#FBF5E8" fill-opacity="0.58" stroke="#D5C8B0" stroke-width="2"/>
+    <ellipse cx="400" cy="492" rx="90" ry="100" fill="url(#filamentGlow)"/>
+    <!-- Vertical amber LED filament -->
+    <line x1="400" y1="418" x2="400" y2="572" stroke="#D99838" stroke-width="7" stroke-linecap="round"/>
+    <line x1="400" y1="422" x2="400" y2="568" stroke="#FFF9E6" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Protective brass cage bars -->
+    <g fill="none" stroke="url(#brass)" stroke-width="5">
+      <line x1="306" y1="382" x2="306" y2="604"/>
+      <line x1="352" y1="382" x2="352" y2="604"/>
+      <line x1="448" y1="382" x2="448" y2="604"/>
+      <line x1="494" y1="382" x2="494" y2="604"/>
+      <path d="M292 492 Q400 508 508 492"/>
+    </g>
+    <!-- Olive base body -->
+    <rect x="266" y="600" width="268" height="20" rx="6" fill="url(#brass)"/>
+    <path d="M276 620 H524 L512 722 C510 732 462 738 400 738 C338 738 290 732 288 722 Z" fill="url(#olive)"/>
+    <!-- Rotary dimmer dial -->
+    <circle cx="400" cy="672" r="18" fill="url(#brass)"/>
+    <circle cx="400" cy="672" r="9" fill="#3B3E31"/>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F7F5"/>
+      <stop offset="100%" stop-color="#ECE7DF"/>
+    </linearGradient>
+    <linearGradient id="trav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F1EB"/>
+      <stop offset="100%" stop-color="#DDD4C6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A7241"/>
+      <stop offset="45%" stop-color="#DFBE88"/>
+      <stop offset="100%" stop-color="#8A6539"/>
+    </linearGradient>
+    <linearGradient id="tort" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B381E"/>
+      <stop offset="42%" stop-color="#2E1C10"/>
+      <stop offset="76%" stop-color="#7B4C26"/>
+      <stop offset="100%" stop-color="#24150B"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4B433B"/>
+      <stop offset="50%" stop-color="#231E1A"/>
+      <stop offset="100%" stop-color="#171412"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- Travertine block -->
+  <g filter="url(#sh)">
+    <rect x="130" y="545" width="540" height="145" rx="6" fill="url(#trav)"/>
+    <rect x="130" y="536" width="540" height="14" rx="2" fill="#FFFFFF" opacity="0.88"/>
+    <line x1="175" y1="595" x2="365" y2="595" stroke="#CFC4B4" stroke-opacity="0.45" stroke-width="2"/>
+    <line x1="415" y1="635" x2="625" y2="635" stroke="#CFC4B4" stroke-opacity="0.4" stroke-width="2"/>
+  </g>
+  <!-- Sunglass shadow -->
+  <ellipse cx="400" cy="542" rx="205" ry="18" fill="#171717" opacity="0.15"/>
+  <!-- Minimalist Sunglasses -->
+  <g transform="translate(0, -10)" filter="url(#sh)">
+    <!-- Back temples -->
+    <path d="M188 442 L268 380" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M612 442 L532 380" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+    <!-- Left frame -->
+    <rect x="180" y="422" width="194" height="132" rx="52" fill="url(#tort)" stroke="url(#gold)" stroke-width="3.5"/>
+    <rect x="198" y="440" width="158" height="96" rx="40" fill="url(#lens)"/>
+    <path d="M214 456 Q256 446 286 452 L248 524 Q220 518 214 494 Z" fill="#FFFFFF" opacity="0.11"/>
+    <!-- Right frame -->
+    <rect x="426" y="422" width="194" height="132" rx="52" fill="url(#tort)" stroke="url(#gold)" stroke-width="3.5"/>
+    <rect x="444" y="440" width="158" height="96" rx="40" fill="url(#lens)"/>
+    <path d="M460 456 Q502 446 532 452 L494 524 Q466 518 460 494 Z" fill="#FFFFFF" opacity="0.11"/>
+    <!-- Brushed gold bridge -->
+    <path d="M372 464 Q400 444 428 464" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Gold endpiece pins -->
+    <rect x="172" y="454" width="14" height="12" rx="3" fill="url(#gold)"/>
+    <rect x="614" y="454" width="14" height="12" rx="3" fill="url(#gold)"/>
+  </g>
+</svg>

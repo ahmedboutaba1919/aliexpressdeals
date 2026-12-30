@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F7F5"/>
+      <stop offset="100%" stop-color="#ECE7DF"/>
+    </linearGradient>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8E0D2"/>
+      <stop offset="52%" stop-color="#D9CEBC"/>
+      <stop offset="100%" stop-color="#C9BCA6"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2C38E"/>
+      <stop offset="50%" stop-color="#B58A55"/>
+      <stop offset="100%" stop-color="#8A6539"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dx="10" dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- Linen hardcover notebook -->
+  <g transform="rotate(-7 375 500)" filter="url(#sh)">
+    <!-- Page edges -->
+    <rect x="200" y="232" width="366" height="534" rx="10" fill="#FAF8F4"/>
+    <rect x="192" y="220" width="362" height="540" rx="10" fill="url(#linen)"/>
+    <!-- Spine crease -->
+    <line x1="234" y1="220" x2="234" y2="760" stroke="#A69781" stroke-width="2" opacity="0.55"/>
+    <line x1="240" y1="220" x2="240" y2="760" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+    <!-- Subtle embossed border frame -->
+    <rect x="268" y="290" width="236" height="398" rx="4" fill="none" stroke="#B6A790" stroke-width="1.5" opacity="0.65"/>
+    <!-- Elastic bookmark ribbon -->
+    <rect x="518" y="220" width="12" height="540" fill="#B58A55"/>
+  </g>
+  <!-- Brushed gold brass pen resting diagonally -->
+  <g transform="rotate(19 595 545)" filter="url(#sh)">
+    <rect x="582" y="275" width="24" height="445" rx="12" fill="url(#brass)"/>
+    <!-- Clip -->
+    <rect x="606" y="308" width="6" height="132" rx="3" fill="#9A7241"/>
+    <!-- Mid band -->
+    <rect x="581" y="454" width="26" height="10" fill="#F2DCAC" opacity="0.7"/>
+    <!-- Tapered tip -->
+    <polygon points="582,714 606,714 594,768" fill="#B58A55"/>
+    <polygon points="589,745 599,745 594,768" fill="#2A2825"/>
+  </g>
+</svg>

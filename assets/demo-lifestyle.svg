@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F7F5"/>
+      <stop offset="100%" stop-color="#EBE6DD"/>
+    </linearGradient>
+    <linearGradient id="tumbler" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C8B9A6"/>
+      <stop offset="32%" stop-color="#E5DACB"/>
+      <stop offset="68%" stop-color="#CFC0AC"/>
+      <stop offset="100%" stop-color="#B09E88"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A6539"/>
+      <stop offset="40%" stop-color="#DFBE88"/>
+      <stop offset="72%" stop-color="#B58A55"/>
+      <stop offset="100%" stop-color="#7B5831"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dy="20"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- Warm sunlight disc -->
+  <circle cx="240" cy="240" r="210" fill="#FFFFFF" opacity="0.48"/>
+  <!-- Surface -->
+  <rect x="0" y="715" width="800" height="285" fill="#F0ECE5"/>
+  <line x1="0" y1="715" x2="800" y2="715" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+  <!-- Tumbler shadow -->
+  <ellipse cx="400" cy="726" rx="115" ry="18" fill="#171717" opacity="0.16"/>
+  <!-- Travel Tumbler -->
+  <g filter="url(#sh)">
+    <!-- Lower tapered body -->
+    <path d="M276 340 H524 L496 708 C494 720 452 728 400 728 C348 728 306 720 304 708 Z" fill="url(#tumbler)"/>
+    <!-- Subtle satin highlight -->
+    <path d="M326 346 L342 716" stroke="#FFFFFF" stroke-width="22" stroke-opacity="0.22" stroke-linecap="round"/>
+    <!-- Brushed brass rim collar -->
+    <rect x="272" y="318" width="256" height="28" rx="6" fill="url(#brass)"/>
+    <!-- Matte ivory lid -->
+    <path d="M278 318 C278 292 318 282 400 282 C482 282 522 292 522 318 Z" fill="#2A2825"/>
+    <ellipse cx="400" cy="285" rx="114" ry="12" fill="#3B3834"/>
+    <!-- Sip tab detail -->
+    <rect x="372" y="276" width="56" height="10" rx="5" fill="url(#brass)"/>
+    <!-- Subtle bottom brass band -->
+    <path d="M303 696 Q400 712 497 696 L496 708 C494 720 452 728 400 728 C348 728 306 720 304 708 Z" fill="url(#brass)" opacity="0.88"/>
+  </g>
+</svg>

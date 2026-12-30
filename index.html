@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <title>Maison Lume — Sélection &amp; Boutique</title>
+    <meta
+      name="description"
+      content="Une boutique créateur moderne et ordonnée réunissant mes meilleures trouvailles AliExpress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="storefront-body">
+    <main class="bio-shell" id="accueil">
+      <!-- Carte Profil Créateur (style Beacons.ai modernisé) -->
+      <header class="profile-card">
+        <div class="profile-cover">
+          <button
+            type="button"
+            class="cover-action-btn icon-only"
+            id="header-favorites-btn"
+            aria-label="Voir mes favoris"
+            title="Favoris"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"></path>
+            </svg>
+            <span class="fav-count-badge" id="header-fav-count" hidden>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="cover-action-btn"
+            id="share-profile-btn"
+            aria-label="Partager cette boutique"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Partager</span>
+          </button>
+        </div>
+
+        <div class="profile-body">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-avatar">ML</div>
+            <span class="profile-verified" aria-hidden="true" title="Sélection vérifiée">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </span>
+          </div>
+
+          <h1 class="profile-name" id="profile-name">Maison Lume</h1>
+          <span class="profile-handle" id="profile-handle">@maisonlume</span>
+          <p class="profile-bio" id="profile-bio">
+            Mes meilleures trouvailles design, tech &amp; lifestyle — classées au même endroit.
+          </p>
+
+          <div class="profile-social" id="profile-social"></div>
+
+          <div class="profile-meta-pills">
+            <span class="meta-pill"><strong id="meta-products-count">0</strong> produits</span>
+            <span class="meta-pill"><strong id="meta-cats-count">0</strong> catégories</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Onglets principaux style Beacons -->
+      <div class="bio-tabs" role="tablist" aria-label="Sections de la boutique">
+        <button
+          type="button"
+          class="bio-tab active"
+          data-bio-tab="shop-view"
+          role="tab"
+          aria-selected="true"
+        >
+          Boutique
+        </button>
+        <button
+          type="button"
+          class="bio-tab"
+          data-bio-tab="about-view"
+          role="tab"
+          aria-selected="false"
+        >
+          À propos &amp; Contact
+        </button>
+      </div>
+
+      <!-- Vue 1 : Boutique ordonnée -->
+      <section class="bio-view active" id="shop-view" role="tabpanel">
+        <!-- Bandeau animé des produits de la boutique -->
+        <div class="featured-reel-card" id="featured-reel-card">
+          <div class="reel-viewport">
+            <div class="reel-track" id="reel-track"></div>
+          </div>
+        </div>
+
+        <!-- Barre de filtres moderne unifiée (Catégories + Recherche + Tri + Grille/Liste) -->
+        <div class="filter-dock" id="categories">
+          <div class="filter-dock-cats">
+            <div
+              class="categories-track"
+              id="categories-grid"
+              role="tablist"
+              aria-label="Filtrer par catégorie"
+            ></div>
+          </div>
+
+          <div class="filter-dock-controls">
+            <div class="dock-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <label for="catalogue-search" class="sr-only">Rechercher un produit</label>
+              <input
+                type="search"
+                id="catalogue-search"
+                placeholder="Rechercher un produit..."
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="search-clear-btn"
+                id="search-clear-btn"
+                aria-label="Effacer la recherche"
+              >
+                ×
+              </button>
+            </div>
+
+            <label for="sort-select" class="sr-only">Trier les produits</label>
+            <select id="sort-select" class="dock-sort">
+              <option value="order">Ordre boutique</option>
+              <option value="newest">Plus récents</option>
+              <option value="name-asc">A – Z</option>
+              <option value="price-asc">Prix ↑</option>
+              <option value="price-desc">Prix ↓</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="Mode d'affichage">
+              <button
+                type="button"
+                class="view-toggle-btn active"
+                data-view-mode="grid"
+                aria-label="Affichage en grille"
+                aria-pressed="true"
+                title="Grille"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="view-toggle-btn"
+                data-view-mode="list"
+                aria-label="Affichage en liste"
+                aria-pressed="false"
+                title="Liste"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
+                  <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+                  <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille / Liste de produits -->
+        <div class="products-grid" id="products-grid"></div>
+
+        <!-- État vide -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </div>
+          <h3 id="empty-title">Aucun produit trouvé</h3>
+          <p id="empty-message">Aucun article ne correspond à votre sélection.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">
+            Voir tout le catalogue
+          </button>
+        </div>
+      </section>
+
+      <!-- Vue 2 : À propos & Contact -->
+      <section class="bio-view" id="about-view" role="tabpanel">
+        <div class="about-panel">
+          <div>
+            <h2 id="about-title">À propos de cette sélection</h2>
+            <p id="about-text" style="margin-top: 8px;">
+              Toutes les trouvailles réunies ici sont sélectionnées et classées par catégorie pour vous faire gagner du temps.
+            </p>
+          </div>
+
+          <div class="about-links-list" id="about-links-list"></div>
+
+          <div style="padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-secondary);">
+            <strong style="color: var(--ink);">Transparence affiliée :</strong> certains liens présents sur cette page peuvent être des liens affiliés. Si un achat est effectué via ces liens, le propriétaire du site peut percevoir une commission, sans coût supplémentaire pour vous.
+          </div>
+        </div>
+      </section>
+
+      <!-- Pied de page minimal -->
+      <footer class="bio-footer">
+        <div class="bio-footer-links">
+          <button type="button" data-open-modal="privacy-modal">Confidentialité</button>
+        </div>
+        <p id="footer-copyright">© 2026 Maison Lume</p>
+      </footer>
+    </main>
+
+    <!-- Carte produit flottante directement sur la même page (aucune redirection) -->
+    <div
+      class="modal-backdrop product-popup-backdrop"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="solo-title"
+    >
+      <article class="product-popup-card" id="product-popup-card">
+        <div class="popup-topbar">
+          <div class="popup-meta-left">
+            <span class="product-category-pill" id="solo-category"></span>
+            <div class="solo-badges" id="solo-badges"></div>
+          </div>
+          <div class="popup-top-actions">
+            <button
+              type="button"
+              class="popup-icon-btn"
+              id="solo-fav-btn"
+              aria-label="Ajouter aux favoris"
+              aria-pressed="false"
+              title="Favori"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="popup-icon-btn"
+              id="solo-share-btn"
+              aria-label="Partager ce produit"
+              title="Partager"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="popup-icon-btn popup-close-btn"
+              id="solo-back-btn"
+              aria-label="Fermer"
+              title="Fermer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="popup-layout">
+          <div class="popup-media-frame" id="solo-media-frame">
+            <img id="solo-img" alt="" />
+            <button
+              type="button"
+              class="solo-zoom-btn"
+              id="solo-zoom-btn"
+              aria-label="Zoomer la photo"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5M11 8v6M8 11h6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="popup-info">
+            <h2 class="popup-title" id="solo-title"></h2>
+
+            <div class="popup-price-wrap" id="solo-price-wrap" hidden>
+              <span class="popup-price" id="solo-price"></span>
+            </div>
+
+            <p class="popup-description" id="solo-description" hidden></p>
+
+            <div class="popup-actions">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary popup-cta"
+                id="solo-cta"
+              >
+                <span id="solo-cta-label">Voir le produit</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M9 7h8v8"></path>
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                class="popup-copy-icon-btn"
+                id="solo-copy-btn"
+                aria-label="Copier le lien"
+                title="Copier le lien"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Menu mobile fixe en bas (4 onglets type app mobile) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigation mobile">
+      <div class="mobile-bottom-nav-inner">
+        <button type="button" class="bottom-nav-item active" data-bottom-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          <span>Profil</span>
+        </button>
+
+        <button type="button" class="bottom-nav-item" data-bottom-nav="shop">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Boutique</span>
+        </button>
+
+        <button type="button" class="bottom-nav-item" data-bottom-nav="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span>Recherche</span>
+        </button>
+
+        <button type="button" class="bottom-nav-item" data-bottom-nav="favorites">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"></path>
+          </svg>
+          <span class="fav-count-badge" id="mobile-fav-count" hidden>0</span>
+          <span>Favoris</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Modale Confidentialité -->
+    <div
+      class="modal-backdrop"
+      id="privacy-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="privacy-modal-title">Confidentialité</h2>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Fermer">
+            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Vos favoris sont enregistrés uniquement localement dans votre navigateur.</p>
+          <p>Aucune donnée personnelle n'est collectée ni transmise par ce site.</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="store.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

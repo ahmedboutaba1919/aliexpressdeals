@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B0E14" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Administration — Maison Lume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Écran de connexion sécurisé (vérifié côté serveur via /api/auth) -->
+    <div class="auth-gate" id="auth-gate" hidden>
+      <div class="auth-card">
+        <div class="auth-logo" id="auth-logo">ML</div>
+        <h1 class="auth-title">Accès administrateur</h1>
+        <p class="auth-subtitle">Connectez-vous avec votre pseudo et votre mot de passe.</p>
+
+        <div class="auth-error" id="auth-error" role="alert" hidden></div>
+
+        <form id="auth-form" class="form-grid" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="auth-username">Pseudo</label>
+            <input
+              type="text"
+              id="auth-username"
+              name="username"
+              autocomplete="username"
+              placeholder="Votre pseudo"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Mot de passe</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="auth-password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="••••••••••••"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                id="auth-toggle-pw"
+                aria-label="Afficher le mot de passe"
+              >
+                Voir
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn" style="width: 100%; margin-top: 4px;">
+            Se connecter
+          </button>
+        </form>
+
+        <a href="index.html" class="auth-back-link">← Retour à la boutique</a>
+      </div>
+    </div>
+
+    <!-- Interface d'administration (masquée tant que non authentifié sur serveur) -->
+    <div id="admin-app" hidden>
+    <!-- En-tête Administration -->
+    <header class="site-header scrolled">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Retourner à la boutique">
+          <span class="brand-mark" id="admin-brand-mark">ML</span>
+          <span class="brand-name" id="admin-brand-name">Maison Lume</span>
+        </a>
+
+        <div class="header-actions" style="display: flex; align-items: center; gap: 8px;">
+          <span class="admin-user-pill" id="admin-user-pill" hidden></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="logout-btn" hidden>
+            Déconnexion
+          </button>
+          <a href="index.html" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            Voir la boutique
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="admin-heading-row">
+          <div>
+            <span class="eyebrow">Espace propriétaire</span>
+            <h1 class="admin-page-title">Administration du catalogue</h1>
+            <p class="admin-page-subtitle">
+              Ajoutez, modifiez et organisez vos produits et liens AliExpress sans toucher au code.
+            </p>
+          </div>
+        </div>
+
+        <!-- Avertissement de sécurité & stockage local -->
+        <div class="admin-alert" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v5M12 16h.01"></path>
+          </svg>
+          <div>
+            <strong>Version locale sans serveur :</strong> vos produits et réglages sont enregistrés dans le <code>localStorage</code> de ce navigateur (non synchronisés entre appareils et non visibles par d'autres visiteurs). Avant toute mise en production publique, connectez cette interface à un backend, une base de données et une véritable authentification côté serveur.
+          </div>
+        </div>
+
+        <!-- Indicateurs -->
+        <div class="admin-stats" aria-label="Statistiques du catalogue">
+          <div class="stat-card">
+            <span class="stat-label">Total</span>
+            <div class="stat-value" id="stat-total">0</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Publiés</span>
+            <div class="stat-value" id="stat-published">0</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Brouillons</span>
+            <div class="stat-value" id="stat-draft">0</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Exemples</span>
+            <div class="stat-value" id="stat-demo">0</div>
+          </div>
+        </div>
+
+        <!-- Onglets -->
+        <div class="admin-tabs" role="tablist" aria-label="Sections d'administration">
+          <button
+            type="button"
+            class="admin-tab active"
+            data-tab="products-panel"
+            role="tab"
+            aria-selected="true"
+            aria-controls="products-panel"
+          >
+            Produits
+          </button>
+          <button
+            type="button"
+            class="admin-tab"
+            data-tab="settings-panel"
+            role="tab"
+            aria-selected="false"
+            aria-controls="settings-panel"
+          >
+            Apparence &amp; Boutique
+          </button>
+        </div>
+
+        <!-- Onglet 1 : Produits -->
+        <section class="admin-panel active" id="products-panel" role="tabpanel">
+          <!-- Barre sauvegarde JSON / Vercel -->
+          <div class="backup-bar">
+            <div class="backup-bar-group">
+              <button type="button" class="btn btn-dark btn-sm" id="export-vercel-btn" title="Télécharge products.json prêt à déposer dans le dossier avant mise en ligne Vercel">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4l9 16H3L12 4z"></path>
+                </svg>
+                Exporter products.json (Vercel)
+              </button>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="export-json-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path>
+                </svg>
+                Sauvegarde JSON
+              </button>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="import-json-trigger">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 15V3M7 8l5-5 5 5M5 21h14"></path>
+                </svg>
+                Importer JSON
+              </button>
+              <input
+                type="file"
+                id="import-json-input"
+                accept="application/json,.json"
+                class="sr-only"
+              />
+            </div>
+
+            <div class="backup-bar-group">
+              <button type="button" class="btn btn-ghost btn-sm" id="clear-demos-btn" hidden>
+                Retirer les exemples
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="restore-demos-btn">
+                Charger les exemples
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-workspace">
+            <!-- Formulaire Ajout / Modification -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title" id="form-title">Ajouter un produit</h2>
+                <span class="editing-pill" id="editing-pill" hidden>Mode édition</span>
+              </div>
+
+              <form id="product-form" class="form-grid" novalidate>
+                <input type="hidden" id="prod-id" />
+
+                <div class="field">
+                  <label for="prod-name">
+                    Nom du produit <span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="prod-name"
+                    name="name"
+                    placeholder="Ex. Lampe de bureau minimaliste"
+                    maxlength="120"
+                    required
+                  />
+                  <span class="field-error" id="err-name"></span>
+                </div>
+
+                <div class="field">
+                  <label>
+                    Photo du produit <span class="required">*</span>
+                  </label>
+
+                  <div class="upload-mode-toggle" role="tablist" aria-label="Source de la photo">
+                    <button
+                      type="button"
+                      class="upload-mode-btn active"
+                      data-image-mode="pc"
+                      role="tab"
+                      aria-selected="true"
+                    >
+                      Depuis mon PC
+                    </button>
+                    <button
+                      type="button"
+                      class="upload-mode-btn"
+                      data-image-mode="url"
+                      role="tab"
+                      aria-selected="false"
+                    >
+                      Coller une URL
+                    </button>
+                  </div>
+
+                  <!-- Mode 1 : Photo depuis le PC -->
+                  <div class="upload-pane" id="pane-image-pc">
+                    <input
+                      type="file"
+                      id="prod-image-file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      class="sr-only"
+                    />
+                    <div
+                      class="dropzone"
+                      id="image-dropzone"
+                      role="button"
+                      tabindex="0"
+                      aria-label="Choisir une photo depuis mon ordinateur"
+                    >
+                      <span class="dropzone-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                      </span>
+                      <strong>Cliquez pour choisir une photo</strong>
+                      <span>ou glissez-déposez (JPG, PNG, WebP) — compressée automatiquement</span>
+                    </div>
+                  </div>
+
+                  <!-- Mode 2 : URL externe -->
+                  <div class="upload-pane" id="pane-image-url" hidden>
+                    <input
+                      type="text"
+                      id="prod-image"
+                      name="image"
+                      placeholder="https://... ou assets/ma-photo.svg"
+                    />
+                    <span class="field-hint" style="display: block; margin-top: 6px;">
+                      Collez le lien direct d'une image hébergée en ligne.
+                    </span>
+                  </div>
+
+                  <span class="field-error" id="err-image"></span>
+                </div>
+
+                <div class="image-preview-box" id="image-preview-box">
+                  <img
+                    id="image-preview-thumb"
+                    class="image-preview-thumb"
+                    alt="Aperçu du produit"
+                  />
+                  <div class="image-preview-meta" id="image-preview-meta">
+                    Choisissez une photo depuis votre PC ou collez une URL pour voir l'aperçu.
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    id="clear-image-btn"
+                    hidden
+                  >
+                    Retirer
+                  </button>
+                </div>
+
+                <div class="field">
+                  <label for="prod-url">
+                    Lien AliExpress ou affilié <span class="required">*</span>
+                  </label>
+                  <input
+                    type="url"
+                    id="prod-url"
+                    name="url"
+                    placeholder="https://www.aliexpress.com/item/..."
+                    required
+                  />
+                  <span class="field-hint">
+                    Doit commencer par <code>https://</code> ou <code>http://</code>. S'ouvrira dans un nouvel onglet.
+                  </span>
+                  <span class="field-error" id="err-url"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="prod-category">
+                      Catégorie <span class="required">*</span>
+                    </label>
+                    <select id="prod-category" name="category" required></select>
+                    <span class="field-error" id="err-category"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="prod-status">Statut</label>
+                    <select id="prod-status" name="status">
+                      <option value="published">Publié</option>
+                      <option value="draft">Brouillon (masqué)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="prod-description">
+                    Description courte <span class="optional">(facultatif)</span>
+                  </label>
+                  <textarea
+                    id="prod-description"
+                    name="description"
+                    maxlength="320"
+                    placeholder="Une phrase élégante et concise présentant le produit..."
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="prod-price">
+                      Prix <span class="optional">(facultatif)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="prod-price"
+                      name="price"
+                      step="0.01"
+                      min="0"
+                      placeholder="Laisser vide si non affiché"
+                    />
+                    <span class="field-error" id="err-price"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="prod-currency">
+                      Devise <span class="optional">(TND par défaut)</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="prod-currency"
+                      name="currency"
+                      maxlength="8"
+                      placeholder="TND"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="prod-badge">
+                    Badge <span class="optional">(facultatif)</span>
+                  </label>
+                  <select id="prod-badge" name="badge">
+                    <option value="">Aucun badge</option>
+                    <option value="Tendance">Tendance</option>
+                    <option value="Nouveau">Nouveau</option>
+                    <option value="Coup de cœur">Coup de cœur</option>
+                  </select>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="submit-product-btn">
+                    Ajouter au catalogue
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="cancel-edit-btn" hidden>
+                    Annuler
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Liste du catalogue -->
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h2 class="panel-card-title">Catalogue actuel</h2>
+                <span class="results-count" id="admin-list-count">0 produit</span>
+              </div>
+
+              <div class="admin-list-toolbar">
+                <div class="search-field">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                  </svg>
+                  <label for="admin-search" class="sr-only">Rechercher dans le catalogue</label>
+                  <input
+                    type="search"
+                    id="admin-search"
+                    placeholder="Filtrer par nom ou catégorie..."
+                  />
+                </div>
+                <label for="admin-status-filter" class="sr-only">Filtrer par statut</label>
+                <select id="admin-status-filter" class="sort-select">
+                  <option value="all">Tous les statuts</option>
+                  <option value="published">Publiés</option>
+                  <option value="draft">Brouillons</option>
+                  <option value="demo">Exemples uniquement</option>
+                </select>
+              </div>
+
+              <div class="admin-products-list" id="admin-products-list"></div>
+
+              <div class="empty-state" id="admin-empty-state" hidden style="padding: 44px 20px;">
+                <h3 style="font-size: 20px;">Aucun produit à afficher</h3>
+                <p style="margin-bottom: 0;">
+                  Ajoutez votre premier produit via le formulaire ou importez un fichier JSON.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onglet 2 : Apparence & Boutique -->
+        <section class="admin-panel" id="settings-panel" role="tabpanel">
+          <form id="settings-form">
+            <div class="settings-grid">
+              <!-- Identité & Hero -->
+              <div class="panel-card">
+                <div class="panel-card-header">
+                  <h2 class="panel-card-title">Identité &amp; Section d’accueil</h2>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cfg-announcement">Barre d’annonce (en haut de page)</label>
+                    <input type="text" id="cfg-announcement" maxlength="140" placeholder="Nouvelles trouvailles chaque semaine..." />
+                  </div>
+                  <div class="field">
+                    <label for="cfg-store-name">Nom de la boutique</label>
+                    <input type="text" id="cfg-store-name" maxlength="60" required />
+                  </div>
+                  <div class="field">
+                    <label for="cfg-store-handle">Pseudo / Handle <span class="optional">(ex. @maisonlume)</span></label>
+                    <input type="text" id="cfg-store-handle" maxlength="40" placeholder="@maisonlume" />
+                  </div>
+                  <div class="field">
+                    <label for="cfg-store-avatar">Photo de profil / Logo <span class="optional">(facultatif)</span></label>
+                    <input type="text" id="cfg-store-avatar" placeholder="https://... ou importer du PC" />
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap;">
+                      <input type="file" id="cfg-avatar-file" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" />
+                      <button type="button" class="btn btn-secondary btn-sm" id="cfg-avatar-upload-btn">
+                        Choisir depuis mon PC
+                      </button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="cfg-avatar-clear-btn">
+                        Effacer
+                      </button>
+                      <span class="field-hint" id="cfg-avatar-info"></span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cfg-tagline">Courte phrase de présentation (pied de page)</label>
+                    <textarea id="cfg-tagline" maxlength="200"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="cfg-hero-eyebrow">Petit texte au-dessus du titre</label>
+                    <input type="text" id="cfg-hero-eyebrow" maxlength="60" />
+                  </div>
+                  <div class="field">
+                    <label for="cfg-hero-title">Titre principal (Hero)</label>
+                    <input type="text" id="cfg-hero-title" maxlength="140" required />
+                  </div>
+                  <div class="field">
+                    <label for="cfg-hero-subtitle">Sous-titre (Hero)</label>
+                    <textarea id="cfg-hero-subtitle" maxlength="260"></textarea>
+                  </div>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="cfg-hero-btn">Texte du bouton Hero</label>
+                      <input type="text" id="cfg-hero-btn" maxlength="50" />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-currency">Devise par défaut</label>
+                      <input type="text" id="cfg-currency" maxlength="8" placeholder="TND" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cfg-hero-image">Image d'ambiance (Hero)</label>
+                    <input type="text" id="cfg-hero-image" placeholder="assets/hero-ambiance.svg ou https://..." />
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap;">
+                      <input type="file" id="cfg-hero-image-file" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" />
+                      <button type="button" class="btn btn-secondary btn-sm" id="cfg-hero-upload-btn">
+                        Importer une image depuis mon PC
+                      </button>
+                      <span class="field-hint" id="cfg-hero-upload-info"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Catégories, À propos & Réseaux -->
+              <div class="form-grid" style="align-content: start;">
+                <div class="panel-card">
+                  <div class="panel-card-header">
+                    <h2 class="panel-card-title">Catégories</h2>
+                  </div>
+                  <div class="categories-manager" id="categories-manager"></div>
+                  <div class="category-add-row">
+                    <input
+                      type="text"
+                      id="new-category-input"
+                      placeholder="Nouvelle catégorie..."
+                      maxlength="60"
+                    />
+                    <button type="button" class="btn btn-secondary btn-sm" id="add-category-btn">
+                      Ajouter
+                    </button>
+                  </div>
+                  <span class="field-hint" style="display: block; margin-top: 8px;">
+                    N’oubliez pas d’enregistrer les paramètres pour appliquer vos modifications sur la boutique.
+                  </span>
+                </div>
+
+                <div class="panel-card">
+                  <div class="panel-card-header">
+                    <h2 class="panel-card-title">Réseaux sociaux &amp; Contact</h2>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="cfg-email">E-mail de contact <span class="optional">(facultatif)</span></label>
+                      <input type="email" id="cfg-email" placeholder="contact@votre-boutique.com" />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-instagram">Instagram</label>
+                      <input type="url" id="cfg-instagram" placeholder="https://instagram.com/..." />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-tiktok">TikTok</label>
+                      <input type="url" id="cfg-tiktok" placeholder="https://tiktok.com/@..." />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-pinterest">Pinterest</label>
+                      <input type="url" id="cfg-pinterest" placeholder="https://pinterest.com/..." />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-x">X (Twitter)</label>
+                      <input type="url" id="cfg-x" placeholder="https://x.com/..." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card" style="margin-top: 24px;">
+              <div class="panel-card-header" style="margin-bottom: 14px;">
+                <h2 class="panel-card-title">Section « À propos »</h2>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cfg-about-title">Titre</label>
+                  <input type="text" id="cfg-about-title" maxlength="120" />
+                </div>
+                <div class="field">
+                  <label for="cfg-about-text">Texte de présentation</label>
+                  <textarea id="cfg-about-text" maxlength="600"></textarea>
+                </div>
+              </div>
+              <div class="form-actions" style="margin-top: 18px;">
+                <button type="submit" class="btn btn-primary">Enregistrer les paramètres</button>
+                <button type="button" class="btn btn-secondary" id="reset-settings-btn">
+                  Réinitialiser l'apparence par défaut
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Modale de confirmation réutilisable -->
+    <div
+      class="modal-backdrop"
+      id="confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirm-modal-title">Confirmation</h2>
+          <button type="button" class="icon-btn" id="confirm-close-btn" aria-label="Fermer">
+            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="confirm-modal-body"></div>
+        <div class="modal-actions" id="confirm-modal-actions"></div>
+      </div>
+    </div>
+    </div> <!-- /#admin-app -->
+
+    <!-- Notifications toast -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="store.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

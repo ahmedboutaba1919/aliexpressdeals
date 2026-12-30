@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF1F2"/><stop offset="100%" stop-color="#F1F5F9"/></linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+    <filter id="sh"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.2"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g transform="rotate(-6 400 400)" filter="url(#sh)">
+    <!-- Minimalist Slim Cardholder -->
+    <rect x="205" y="290" width="390" height="260" rx="28" fill="url(#leather)"/>
+    <rect x="235" y="246" width="330" height="80" rx="14" fill="#4F46E5"/>
+    <rect x="255" y="266" width="290" height="60" rx="12" fill="#E2E8F0"/>
+    <!-- Curved front pocket -->
+    <path d="M205 370 H315 C340 370 356 410 400 410 C444 410 460 370 485 370 H595 V522 C595 538 582 550 567 550 H233 C218 550 205 538 205 522 Z" fill="#1E293B"/>
+    <rect x="225" y="528" width="350" height="2" rx="1" fill="#475569" stroke-dasharray="10 8"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#FCE7F3"/></linearGradient>
+    <linearGradient id="watch" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0E7FF"/><stop offset="50%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+    <filter id="sh"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.2"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <!-- Strap -->
+    <rect x="336" y="130" width="128" height="540" rx="24" fill="#334155"/>
+    <!-- Watch Case -->
+    <circle cx="400" cy="400" r="148" fill="url(#ring)"/>
+    <circle cx="400" cy="400" r="132" fill="url(#watch)"/>
+    <!-- Minimal Dial Hands -->
+    <circle cx="400" cy="400" r="106" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="2 26"/>
+    <line x1="400" y1="400" x2="400" y2="318" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <line x1="400" y1="400" x2="458" y2="424" stroke="#818CF8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="400" cy="400" r="9" fill="#FFFFFF"/>
+    <rect x="546" y="384" width="18" height="32" rx="6" fill="#64748B"/>
+  </g>
+</svg>
